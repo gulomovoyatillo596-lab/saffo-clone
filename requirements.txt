@@ -1,0 +1,2 @@
+# Ushbu loyiha Pythonning standart kutubxonalaridan (http.server, sqlite3, json, os) foydalanadi.
+# Render tizimi loyihani Python ekanligini tanishi uchun bu fayl bo'lishi shart.

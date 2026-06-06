@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saffo | Admin Panel — Buyurtmalarni boshqarish</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="admin.css">
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/bottle.png" type="image/x-icon">
+</head>
+<body>
+
+    <!-- LOGIN WALL -->
+    <div class="login-wrapper" id="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path class="mountain-back" d="M15 75 L50 25 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                        <path class="mountain-front" d="M35 75 L60 40 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                        <path class="water-drop" d="M50 45 C50 45 62 60 62 67 C62 73.6 56.6 79 50 79 C43.4 79 38 73.6 38 67 C38 60 50 45 50 45 Z" fill="currentColor"/>
+                    </svg>
+                    <span class="logo-text">saffo admin</span>
+                </div>
+                <p>Tizimga kirish uchun ma'lumotlarni kiriting</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Login</label>
+                    <input type="text" id="username" placeholder="Masalan: admin" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Parol</label>
+                    <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                
+                <span class="login-error-msg" id="login-error">Login yoki parol noto'g'ri!</span>
+                
+                <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+            </form>
+            <div class="login-tips">
+                <small>Eslatma: standart login: <code>admin</code>, parol: <code>admin123</code></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD LAYOUT (hidden initially until login) -->
+    <div class="dashboard-layout" id="dashboard-layout" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path class="mountain-back" d="M15 75 L50 25 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                        <path class="mountain-front" d="M35 75 L60 40 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                        <path class="water-drop" d="M50 45 C50 45 62 60 62 67 C62 73.6 56.6 79 50 79 C43.4 79 38 73.6 38 67 C38 60 50 45 50 45 Z" fill="currentColor"/>
+                    </svg>
+                    <span class="logo-text">saffo</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item active" data-tab="dashboard">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="menu-item" data-tab="orders">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        <span>Buyurtmalar</span>
+                    </li>
+                    <li class="menu-item" data-tab="products">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        <span>Mahsulotlar</span>
+                    </li>
+                    <li class="menu-item" data-tab="settings">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>Sozlamalar</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="btn-logout">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Chiqish</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-title">
+                    <h1>Buyurtmalar Boshqaruvi</h1>
+                    <p class="current-date" id="current-date">4-Iyun, 2026</p>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="btn btn-secondary btn-sm" target="_blank">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <span>Saytni ko'rish</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- STATS CARDS GRID -->
+            <section class="stats-grid">
+                <!-- Card 1 -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper blue">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Jami buyurtmalar</h3>
+                        <p class="stat-value" id="stats-total">0</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper yellow">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Kutilmoqda</h3>
+                        <p class="stat-value" id="stats-pending">0</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper green">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Bajarildi</h3>
+                        <p class="stat-value" id="stats-completed">0</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper cyan">
+                        <!-- Drop Icon -->
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C12 2 19 9 19 14C19 17.866 15.866 21 12 21C8.134 21 5 17.866 5 14C5 9 12 2 12 2Z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Buyurtma hajmi</h3>
+                        <p class="stat-value" id="stats-volume">0 Litr</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEARCH AND FILTER CONTROLS -->
+            <section class="controls-panel">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="search-input" placeholder="Mijoz ismi yoki telefoni bo'yicha qidiruv...">
+                </div>
+                
+                <div class="filter-box">
+                    <label for="filter-status">Holat:</label>
+                    <select id="filter-status">
+                        <option value="All">Barchasi</option>
+                        <option value="Pending">Kutilmoqda</option>
+                        <option value="Completed">Bajarildi</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-secondary btn-sm" id="btn-clear-all" style="margin-left: auto;">
+                    <span>Hammasini o'chirish</span>
+                </button>
+            </section>
+
+            <!-- ORDERS DATA TABLE -->
+            <section class="orders-panel">
+                <div class="table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Mijoz ismi</th>
+                                <th>Telefon raqami</th>
+                                <th>Mahsulot</th>
+                                <th>Xabar/Tafsilot</th>
+                                <th>Sana / Vaqt</th>
+                                <th>Holati</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                            <!-- Dynamic rows injected here by JS -->
+                            <tr class="empty-row">
+                                <td colspan="8">Hozircha hech qanday buyurtma mavjud emas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- SETTINGS PANEL -->
+            <section class="settings-panel" id="settings-panel" style="display: none; background: white; padding: 30px; border-radius: var(--radius-md); border: 1px solid rgba(11, 34, 64, 0.05); margin-top: 30px;">
+                <h2 style="margin-bottom: 24px; color: var(--primary-color);">Tizim Sozlamalari</h2>
+                
+                <!-- Default Language -->
+                <div class="form-group" style="max-width: 420px; margin-bottom: 24px;">
+                    <label for="setting-default-lang" style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary-color);">🌐 Saytning Asosiy Tili</label>
+                    <select id="setting-default-lang" style="width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid rgba(11, 34, 64, 0.1);">
+                        <option value="uz">O'zbekcha (UZ)</option>
+                        <option value="ru">Русский (RU)</option>
+                        <option value="en">English (EN)</option>
+                    </select>
+                    <p style="font-size: 0.85rem; color: #718096; margin-top: 8px;">Saytga birinchi marta kirgan foydalanuvchilar uchun avtomatik tanlanadi.</p>
+                </div>
+
+                <!-- Hero Background -->
+                <div style="max-width: 520px; margin-bottom: 28px;">
+                    <label style="display:block; margin-bottom:14px; font-weight:700; font-size:1rem; color:var(--primary-color);">
+                        🖼️ Sayt Hero Fon Rasmi
+                    </label>
+
+                    <!-- Live Preview -->
+                    <div id="bg-preview" style="
+                        width:100%; height:160px; border-radius:12px;
+                        background-image: url('assets/hero-bg.png');
+                        background-size:cover; background-position:center;
+                        margin-bottom:16px; border:2px solid #e2e8f0;
+                        position:relative; overflow:hidden;
+                        transition: background-image 0.4s ease;
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                    ">
+                        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.5),transparent);display:flex;align-items:flex-end;padding:12px;">
+                            <span style="color:white;font-size:0.8rem;font-weight:600;background:rgba(0,0,0,0.4);padding:4px 10px;border-radius:20px;">Joriy fon ko'rinishi</span>
+                        </div>
+                    </div>
+
+                    <!-- Tab switcher -->
+                    <div style="display:flex; gap:8px; margin-bottom:12px;">
+                        <button id="tab-url-btn" onclick="document.getElementById('tab-url').style.display='block'; document.getElementById('tab-local').style.display='none'; this.style.background='var(--primary-color)'; this.style.color='white'; document.getElementById('tab-local-btn').style.background='#edf2f7'; document.getElementById('tab-local-btn').style.color='#4a5568';" style="flex:1; padding:9px; border-radius:8px; border:none; cursor:pointer; font-weight:600; font-size:0.85rem; background:var(--primary-color); color:white; transition:all 0.2s;">
+                            🌐 URL manzili
+                        </button>
+                        <button id="tab-local-btn" onclick="document.getElementById('tab-local').style.display='block'; document.getElementById('tab-url').style.display='none'; this.style.background='var(--primary-color)'; this.style.color='white'; document.getElementById('tab-url-btn').style.background='#edf2f7'; document.getElementById('tab-url-btn').style.color='#4a5568';" style="flex:1; padding:9px; border-radius:8px; border:none; cursor:pointer; font-weight:600; font-size:0.85rem; background:#edf2f7; color:#4a5568; transition:all 0.2s;">
+                            📁 Mahalliy fayl
+                        </button>
+                    </div>
+
+                    <!-- URL tab -->
+                    <div id="tab-url">
+                        <label style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600; color:#4a5568;">Rasm URL manzili:</label>
+                        <input type="text" id="setting-hero-bg" placeholder="https://example.com/mountain.jpg"
+                            style="width:100%; padding:11px 14px; border-radius:8px; border:1.5px solid #e2e8f0; font-size:0.9rem; box-sizing:border-box; outline:none; transition:border 0.2s;"
+                            onfocus="this.style.borderColor='#00b4db'" onblur="this.style.borderColor='#e2e8f0'">
+                        <p style="font-size:0.78rem; color:#a0aec0; margin-top:6px;">Masalan: https://images.unsplash.com/photo-...</p>
+                    </div>
+
+                    <!-- Local tab -->
+                    <div id="tab-local" style="display:none;">
+                        <label style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600; color:#4a5568;">assets/ papkasidagi fayl nomi:</label>
+                        <input type="text" id="setting-hero-bg-local" placeholder="assets/hero-bg.png"
+                            style="width:100%; padding:11px 14px; border-radius:8px; border:1.5px solid #e2e8f0; font-size:0.9rem; box-sizing:border-box; outline:none; transition:border 0.2s;"
+                            onfocus="this.style.borderColor='#00b4db'" onblur="this.style.borderColor='#e2e8f0'">
+                        <p style="font-size:0.78rem; color:#a0aec0; margin-top:6px;">Fayl <code>saffo-clone/assets/</code> papkasida bo'lishi kerak</p>
+                    </div>
+
+                    <button id="btn-preview-bg" style="
+                        width:100%; margin-top:12px; padding:11px;
+                        background:transparent; border:1.5px solid #00b4db;
+                        color:#00b4db; border-radius:8px; cursor:pointer;
+                        font-weight:600; font-size:0.88rem;
+                        transition: all 0.2s;
+                    " onmouseover="this.style.background='rgba(0,180,219,0.08)'" onmouseout="this.style.background='transparent'">
+                        👁️ Ko'rib chiqish (Preview)
+                    </button>
+                </div>
+                
+                <button id="btn-save-settings" class="btn btn-primary">💾 Sozlamalarni Saqlash</button>
+
+            </section>
+
+            <!-- PRODUCTS PANEL -->
+            <section id="products-panel" style="display: none; margin-top: 30px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h2 style="color: var(--primary-color); margin:0;">Mahsulotlar Boshqaruvi</h2>
+                    <button id="btn-add-product" class="btn btn-primary btn-sm">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Yangi mahsulot</span>
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Nomi</th>
+                                <th>Ta'rif (UZ)</th>
+                                <th>Narx/Afzallik (UZ)</th>
+                                <th>Belgi (UZ)</th>
+                                <th>Rasm</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-tbody">
+                            <tr class="empty-row"><td colspan="6">Mahsulotlar yuklanmoqda...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirm Dialog / Notification -->
+    <div class="confirm-overlay" id="confirm-overlay">
+        <div class="confirm-card">
+            <h3>Ishonchingiz komilmi?</h3>
+            <p id="confirm-message">Ushbu buyurtmani butunlay o'chirib tashlamoqchimisiz?</p>
+            <div class="confirm-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-confirm-cancel">Bekor qilish</button>
+                <button class="btn btn-primary btn-sm danger" id="btn-confirm-ok">Ha, o'chirilsin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div class="confirm-overlay" id="product-modal" style="z-index: 2000;">
+        <div class="confirm-card" style="max-width: 680px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 30px;">
+            <h3 id="product-modal-title" style="margin-bottom: 20px;">Yangi mahsulot qo'shish</h3>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <!-- Name -->
+                <div class="form-group" style="grid-column: 1/-1;">
+                    <label style="display:block; margin-bottom:6px; font-weight:600;">Mahsulot nomi (ID)</label>
+                    <input type="text" id="prod-name" placeholder="Masalan: Saffo 2.0L" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                </div>
+
+                <!-- UZ -->
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:6px; font-weight:600; color:#2b6cb0;">🇺🇿 O'zbekcha Ta'rif</label>
+                    <textarea id="prod-desc-uz" rows="3" placeholder="Ta'rif (UZ)" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box; resize:vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:6px; font-weight:600; color:#2b6cb0;">🇺🇿 Narx/Afzallik (UZ)</label>
+                    <input type="text" id="prod-price-uz" placeholder="Masalan: Oila uchun" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                    <label style="display:block; margin:8px 0 6px; font-weight:600; color:#2b6cb0;">🇺🇿 Belgi (UZ, ixtiyoriy)</label>
+                    <input type="text" id="prod-badge-uz" placeholder="Masalan: Ommabop" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                </div>
+
+                <!-- RU -->
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:6px; font-weight:600; color:#744210;">🇷🇺 Русское описание</label>
+                    <textarea id="prod-desc-ru" rows="3" placeholder="Описание (RU)" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box; resize:vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:6px; font-weight:600; color:#744210;">🇷🇺 Цена/Преим. (RU)</label>
+                    <input type="text" id="prod-price-ru" placeholder="Например: Для семьи" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                    <label style="display:block; margin:8px 0 6px; font-weight:600; color:#744210;">🇷🇺 Значок (RU, необяз.)</label>
+                    <input type="text" id="prod-badge-ru" placeholder="Например: Популярный" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                </div>
+
+                <!-- EN -->
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:6px; font-weight:600; color:#276749;">🇬🇧 English Description</label>
+                    <textarea id="prod-desc-en" rows="3" placeholder="Description (EN)" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box; resize:vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:6px; font-weight:600; color:#276749;">🇬🇧 Price/Feature (EN)</label>
+                    <input type="text" id="prod-price-en" placeholder="e.g. For the Family" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                    <label style="display:block; margin:8px 0 6px; font-weight:600; color:#276749;">🇬🇧 Badge (EN, optional)</label>
+                    <input type="text" id="prod-badge-en" placeholder="e.g. Popular" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                </div>
+
+                <!-- Image URL -->
+                <div class="form-group" style="grid-column: 1/-1;">
+                    <label style="display:block; margin-bottom:6px; font-weight:600;">Rasm URL (ixtiyoriy)</label>
+                    <input type="text" id="prod-image" placeholder="assets/bottle.png" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;">
+                </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:24px; justify-content:flex-end;">
+                <button class="btn btn-secondary btn-sm" id="btn-product-cancel">Bekor qilish</button>
+                <button class="btn btn-primary btn-sm" id="btn-product-save">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript code -->
+    <script src="admin.js"></script>
+</body>
+</html>

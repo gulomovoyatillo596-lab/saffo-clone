@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Saffo | Vodiy Buloq Suvlari — Asl yuksaklikni his eting</title>
+    <meta name="description" content="Saffo suvimiz Farg'ona vodiysini qurshagan yuksak qorli va muzli Tyan-Shan tog’ tizmalarida hosil bo'ladi va tabiiy ravishda filtrlanadi. Saffo — tabiiy buloq suvi.">
+    <meta name="keywords" content="saffo, saffo suv, vodiy buloq suvlari, mineral suv, toza suv, mineral water, Uzbekistan water, Asaka suv">
+    <meta name="author" content="SAFFO OSM">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.saffo.uz/">
+    <meta property="og:title" content="Saffo | Vodiy Buloq Suvlari">
+    <meta property="og:description" content="Saffo suvimiz Tyan-Shan tog’ tizmalarida hosil bo'lib, tabiiy filtrlanadi. Asl yuksaklikni his eting.">
+    <meta property="og:image" content="assets/hero-bg.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Saffo | Vodiy Buloq Suvlari">
+    <meta property="twitter:description" content="Saffo suvimiz Tyan-Shan tog’ tizmalarida hosil bo'lib, tabiiy filtrlanadi.">
+    <meta property="twitter:image" content="assets/hero-bg.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/bottle.png" type="image/x-icon">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header" id="home">
+        <div class="container header-container">
+            <a href="#home" class="logo" id="logo-link">
+                <!-- SVG Mountain + Drop Logo -->
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path class="mountain-back" d="M15 75 L50 25 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                    <path class="mountain-front" d="M35 75 L60 40 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                    <path class="water-drop" d="M50 45 C50 45 62 60 62 67 C62 73.6 56.6 79 50 79 C43.4 79 38 73.6 38 67 C38 60 50 45 50 45 Z" fill="currentColor"/>
+                </svg>
+                <span class="logo-text">saffo</span>
+            </a>
+            
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="nav_about">Bizning Suv</a></li>
+                    <li><a href="#process" class="nav-link" data-i18n="nav_process">Tabiiy Jarayon</a></li>
+                    <li><a href="#products" class="nav-link" data-i18n="nav_products">Mahsulotlar</a></li>
+                    <li><a href="#mission" class="nav-link" data-i18n="nav_mission">Maqsadimiz</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Aloqa</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <select id="lang-switcher" class="lang-switcher" style="background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; padding: 4px 8px; cursor: pointer; outline: none; margin-right: 10px;">
+                    <option value="uz" style="color: black;">UZ</option>
+                    <option value="ru" style="color: black;">RU</option>
+                    <option value="en" style="color: black;">EN</option>
+                </select>
+                <button id="auth-btn" class="btn btn-secondary btn-sm header-cta" style="margin-right:10px; padding: 8px 16px; border: 1px solid rgba(255,255,255,0.4); border-radius: 4px;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px; vertical-align: middle;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span id="auth-btn-text" data-i18n="nav_login">Kirish</span>
+                </button>
+                <a href="#contact" class="btn btn-primary btn-sm header-cta" data-i18n="header_order">Buyurtma berish</a>
+                <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Menyu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content fade-in-up">
+                    <span class="hero-subtitle" data-i18n="hero_subtitle">VODIY BULOQ SUVLARI</span>
+                    <h1 class="hero-title" data-i18n="hero_title">Asl yuksaklikni his eting</h1>
+                    <p class="hero-description" data-i18n="hero_desc">
+                        Saffo suvimiz Farg'ona vodiysini qurshagan yuksak qorli va muzli Tyan-Shan tog’ tizmalarida hosil bo'ladi. Tosh qoyalar orqali chuqur yer qatlamlariga singib, tabiiy ravishda filtrlanadi va tozalikning eng yuqori darajasiga yetadi.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary btn-lg" data-i18n="hero_btn_order">Buyurtma berish</a>
+                        <a href="#process" class="btn btn-secondary btn-lg" data-i18n="hero_btn_process">Jarayon bilan tanishish</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <a href="#about" aria-label="Scroll down">
+                    <span class="mouse">
+                        <span class="wheel"></span>
+                    </span>
+                    <span class="arrow-down"></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section (Bizning Suv) -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag" data-i18n="about_tag">Tabiiy Mo'jiza</span>
+                    <h2 data-i18n="about_title">Bizning Suv Haqida</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-image-wrapper reveal reveal-left">
+                        <div class="about-img-bg"></div>
+                        <img src="assets/bottle.png" alt="Saffo premium shishasi" class="about-main-img">
+                        <div class="glass-info-card">
+                            <span class="card-number">100%</span>
+                            <span class="card-label" data-i18n="about_card_label">Tabiiy & Toza</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-text-wrapper reveal reveal-right">
+                        <h3 data-i18n="about_h3">Tabiat tomonidan tuhfa qilingan obi-hayot</h3>
+                        <p class="lead-text" data-i18n="about_lead">
+                            Tabiatning o'zi suvimizga zarur bo'lgan barcha narsalarni beradi - biz uning tabiiy ta'miga hech qanday sun'iy qo'shimchalar qo'shmaymiz.
+                        </p>
+                        <p data-i18n="about_text">
+                            Farg'ona vodiysining tanlangan tabiiy buloqlaridan ehtiyotkorlik bilan olinib, suvning foydali mineral tarkibini to'liq saqlagan holda bir necha bosqichli mexanik filtratsiyadan o'tkazamiz. Shu tarzda, sizga taqdim etilgan ushbu muzdek va shirin suv tog'lardek yuksak kayfiyat va tetiklik baxsh etadi.
+                        </p>
+                        
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 22h20L12 2z"/></svg>
+                                </div>
+                                <div class="feature-info">
+                                    <h4 data-i18n="about_feat1_title">Tyan-Shan Tog'lari manbai</h4>
+                                    <p data-i18n="about_feat1_desc">Dengiz sathidan minglab metr balandlikdagi qor va muzliklardan boshlanish.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                </div>
+                                <div class="feature-info">
+                                    <h4 data-i18n="about_feat2_title">Tabiiy boy minerallar</h4>
+                                    <p data-i18n="about_feat2_desc">Organizm uchun zarur bo'lgan kalsiy, magniy va gidrokarbonatlarning muvozanati.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sourcing Process Section (Tabiiy Jarayon) -->
+        <section class="process-section" id="process">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag" data-i18n="process_tag">Bosqichma-bosqich</span>
+                    <h2 data-i18n="process_title">Suvning Yaralish Yo'li</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="process-timeline reveal">
+                    <!-- Step 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="step-num">01</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="process_s1_title">Muzliklar erishi</h3>
+                            <p data-i18n="process_s1_desc">Tyan-Shan tog'larining yuksak cho'qqilaridagi qor va muzliklar erib, toza buloq suvlarining manbaiga aylanadi.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="step-num">02</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="process_s2_title">Toshli filtratsiya</h3>
+                            <p data-i18n="process_s2_desc">Tog' qoyalari va tosh qatlamlari orqali chuqur yer ostiga singib, suv yillar davomida tabiiy ravishda suziladi va minerallarga boyiydi.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="step-num">03</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="process_s3_title">Buloqlardan olish</h3>
+                            <p data-i18n="process_s3_desc">Farg'ona vodiysidagi maxsus tanlangan toza tabiiy buloqlardan suv atrof-muhitga zarar yetkazmagan holda qabul qilinadi.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="step-num">04</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="process_s4_title">Zamonaviy quyish</h3>
+                            <p data-i18n="process_s4_desc">Eng yuqori sanitariya qoidalariga rioya qilgan holda, suv minerallarini yo'qotmasdan filtrlanadi va brend shishalariga quyiladi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section" id="products">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag" data-i18n="prod_tag">Tanlov imkoniyati</span>
+                    <h2 data-i18n="prod_title">Mahsulotlarimiz</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="products-grid reveal" id="products-grid">
+                    <!-- Mahsulotlar JS orqali yuklanadi -->
+                    <div style="grid-column:1/-1; text-align:center; padding: 40px; color: #718096;">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:12px; opacity:0.4;"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        <p>Yuklanmoqda...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eco-Mission Section (Maqsadimiz) -->
+        <section class="mission-section" id="mission">
+            <div class="mission-bg-overlay"></div>
+            <div class="container mission-container">
+                <div class="mission-box reveal">
+                    <span class="mission-tag" data-i18n="miss_tag">EKOLOGIK MAS'ULIYAT</span>
+                    <h2 data-i18n="miss_title">Ona tabiatni asraylik</h2>
+                    <p class="mission-text" data-i18n="miss_text">
+                        Biz faqatgina suv ishlab chiqarmaymiz, balki uni bizga ato etgan ona tabiatni asrashga ham mas'ulmiz. Bizning barcha idishlarimiz 100% qayta ishlanadigan materiallardan tayyorlanadi.
+                    </p>
+                    <div class="highlight-quote" data-i18n="miss_quote">
+                        "Har bir xaridingizning ma’lum qismi vodiy tabiatini muhofaza qilish va yangi daraxtzorlar barpo etish uchun sarflanadi."
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat-trees">0</span>
+                            <span class="stat-label" data-i18n="miss_stat1">Ekilgan daraxtlar</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat-water">0</span>
+                            <span class="stat-label" data-i18n="miss_stat2">Tozalangan buloqlar</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label" data-i18n="miss_stat3">Eko-qadoq</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Order Section (Aloqa) -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <span class="section-tag" data-i18n="cont_tag">Bog'lanish</span>
+                    <h2 data-i18n="cont_title">Biz bilan Aloqa</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="contact-grid reveal">
+                    <div class="contact-info">
+                        <h3 data-i18n="cont_h3">Savollaringiz bormi yoki buyurtma qilmoqchimisiz?</h3>
+                        <p class="contact-subtext" data-i18n="cont_sub">Quyidagi ma'lumotlar orqali biz bilan bog'lanishingiz yoki formani to'ldirishingiz mumkin. Mutaxassislarimiz sizga tez orada aloqaga chiqishadi.</p>
+                        
+                        <div class="contact-details-list">
+                            <div class="contact-detail-card">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <div class="card-info">
+                                    <span data-i18n="cont_phone">Telefon raqamimiz:</span>
+                                    <a href="tel:+998992090333">+998 (99) 209-03-33</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-card">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </div>
+                                <div class="card-info">
+                                    <span data-i18n="cont_email">Elektron pochta:</span>
+                                    <a href="mailto:shtiger0333@gmail.com">shtiger0333@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-card">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div class="card-info">
+                                    <span data-i18n="cont_addr">Manzilimiz:</span>
+                                    <address data-i18n="cont_addr_val">O'zbekiston, Andijon viloyati, Asaka shahri</address>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrapper">
+                        <form id="order-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="form-name"><span data-i18n="form_name">Ismingiz</span> <span class="required">*</span></label>
+                                <input type="text" id="form-name" name="name" data-i18n-ph="form_name_ph" placeholder="Masalan: Alisher" required>
+                                <span class="error-msg" id="name-error" data-i18n="form_name_err">Ismingizni kiriting</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-phone"><span data-i18n="form_phone">Telefon raqamingiz</span> <span class="required">*</span></label>
+                                <input type="tel" id="form-phone" name="phone" data-i18n-ph="form_phone_ph" placeholder="+998 (99) 999-99-99" required>
+                                <span class="error-msg" id="phone-error" data-i18n="form_phone_err">Telefon raqamingizni to'g'ri kiriting</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-product" data-i18n="form_prod">Tanlangan mahsulot</label>
+                                <select id="form-product" name="product">
+                                    <option value="General Query" data-i18n="form_opt1">Umumiy ma'lumot olish</option>
+                                    <option value="Saffo 0.5L" data-i18n="form_opt2">Saffo 0.5L buyurtma qilish</option>
+                                    <option value="Saffo 1.0L" data-i18n="form_opt3">Saffo 1.0L buyurtma qilish</option>
+                                    <option value="Saffo 1.5L" data-i18n="form_opt4">Saffo 1.5L buyurtma qilish</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-message" data-i18n="form_msg">Xabaringiz / Qo'shimcha eslatma</label>
+                                <textarea id="form-message" name="message" rows="4" data-i18n-ph="form_msg_ph" placeholder="Buyurtma soni yoki savolingizni yozing..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block submit-btn" id="submit-btn">
+                                <span data-i18n="form_submit">Xabarni yuborish</span>
+                                <div class="loader" id="form-loader"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path class="mountain-back" d="M15 75 L50 25 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                            <path class="mountain-front" d="M35 75 L60 40 L85 75 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                            <path class="water-drop" d="M50 45 C50 45 62 60 62 67 C62 73.6 56.6 79 50 79 C43.4 79 38 73.6 38 67 C38 60 50 45 50 45 Z" fill="currentColor"/>
+                        </svg>
+                        <span class="logo-text">saffo</span>
+                    </div>
+                    <p class="footer-moto" data-i18n="foot_moto">Tyan-Shan tog'larining musaffo suvi.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 data-i18n="foot_links">Tezkor havolalar</h4>
+                    <ul>
+                        <li><a href="#home" data-i18n="nav_home">Bosh sahifa</a></li>
+                        <li><a href="#about" data-i18n="nav_about">Bizning Suv</a></li>
+                        <li><a href="#process" data-i18n="nav_process">Tabiiy Jarayon</a></li>
+                        <li><a href="#products" data-i18n="nav_products">Mahsulotlar</a></li>
+                        <li><a href="#mission" data-i18n="nav_mission">Maqsadimiz</a></li>
+                        <li><a href="#contact" data-i18n="nav_contact">Aloqa</a></li>
+                        <li><a href="admin.html" target="_blank" style="opacity: 0.5; font-size: 0.8rem; margin-top: 10px; display: inline-block;">Admin Panel</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-legal">
+                    <h4 data-i18n="foot_legal">Huquqiy ma'lumotlar</h4>
+                    <p data-i18n="foot_legal_text">"saffo" savdo belgisi va idish andozasi - sanoat namunasi sifatida "SAFFO OSM" OK mulkidir. Patentlangan.</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright" data-i18n="foot_copy">&copy; 2026 Saffo Vodiy Buloq Suvlari. Barcha huquqlar qonun bilan himoyalangan.</p>
+                <div class="social-links">
+                    <a href="https://t.me/saffowater" class="social-icon" aria-label="Telegram" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.24-5.54 3.65-.52.36-.99.53-1.4.52-.46-.01-1.34-.26-1.99-.47-.8-.26-1.43-.4-1.38-.85.03-.24.36-.48.99-.74 3.88-1.69 6.46-2.8 7.74-3.34 3.69-1.54 4.45-1.81 4.95-1.82.11 0 .36.03.52.16.14.11.18.27.2.38.01.07.02.21.01.27z"/></svg>
+                    </a>
+                    <a href="https://instagram.com/saffowater" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal Dialog -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn" aria-label="Yopish">&times;</button>
+            <div class="modal-icon-wrapper">
+                <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2>Muvaffaqiyatli jo'natildi!</h2>
+            <p>Xabaringiz qabul qilindi. Buyurtma yoki savolingiz bo'yicha menejerlarimiz tez orada siz bilan bog'lanishadi.</p>
+            <button class="btn btn-primary" id="modal-ok-btn">Tushunarli</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login / Register) -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-card" style="max-width: 420px; padding: 40px 32px;">
+            <button class="modal-close" id="auth-close-btn" aria-label="Yopish">&times;</button>
+            
+            <div id="login-view">
+                <h2 style="margin-bottom: 24px; font-size: 1.8rem; color: var(--primary-color);">Tizimga kirish</h2>
+                <form id="login-form" class="contact-form">
+                    <div class="form-group" style="text-align: left;">
+                        <label for="login-phone" style="font-size:0.9rem; font-weight:600;">Telefon raqam</label>
+                        <input type="tel" id="login-phone" placeholder="+998 (99) 999-99-99" required style="width: 100%; padding: 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; font-size: 1rem; outline: none; transition: border 0.3s;" onfocus="this.style.borderColor='var(--accent-color)'" onblur="this.style.borderColor='#e2e8f0'">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="login-password" style="font-size:0.9rem; font-weight:600;">Parol</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required style="width: 100%; padding: 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; font-size: 1rem; outline: none; transition: border 0.3s;" onfocus="this.style.borderColor='var(--accent-color)'" onblur="this.style.borderColor='#e2e8f0'">
+                    </div>
+                    <span class="error-msg" id="login-error-msg" style="display:none; color:#e53e3e; font-size:0.85rem; margin-bottom:16px; font-weight: 500;">Xato xabari</span>
+                    <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Tizimga kirish</button>
+                </form>
+                <p style="margin-top: 24px; font-size: 0.95rem; color: #718096;">Akkauntingiz yo'qmi? <a href="#" id="show-register" style="color: var(--accent-color); font-weight: 600;">Ro'yxatdan o'tish</a></p>
+            </div>
+            
+            <div id="register-view" style="display: none;">
+                <h2 style="margin-bottom: 24px; font-size: 1.8rem; color: var(--primary-color);">Ro'yxatdan o'tish</h2>
+                <form id="register-form" class="contact-form">
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-name" style="font-size:0.9rem; font-weight:600;">Ismingiz</label>
+                        <input type="text" id="reg-name" placeholder="Ismingizni kiriting" required style="width: 100%; padding: 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; font-size: 1rem; outline: none; transition: border 0.3s;" onfocus="this.style.borderColor='var(--accent-color)'" onblur="this.style.borderColor='#e2e8f0'">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-phone" style="font-size:0.9rem; font-weight:600;">Telefon raqam</label>
+                        <input type="tel" id="reg-phone" placeholder="+998 (99) 999-99-99" required style="width: 100%; padding: 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; font-size: 1rem; outline: none; transition: border 0.3s;" onfocus="this.style.borderColor='var(--accent-color)'" onblur="this.style.borderColor='#e2e8f0'">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-password" style="font-size:0.9rem; font-weight:600;">Parol o'ylab toping</label>
+                        <input type="password" id="reg-password" placeholder="••••••••" required style="width: 100%; padding: 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; font-size: 1rem; outline: none; transition: border 0.3s;" onfocus="this.style.borderColor='var(--accent-color)'" onblur="this.style.borderColor='#e2e8f0'">
+                    </div>
+                    <span class="error-msg" id="reg-error-msg" style="display:none; color:#e53e3e; font-size:0.85rem; margin-bottom:16px; font-weight: 500;">Xato xabari</span>
+                    <button type="submit" class="btn btn-primary btn-block" id="reg-submit-btn">Ro'yxatdan o'tish</button>
+                </form>
+                <p style="margin-top: 24px; font-size: 0.95rem; color: #718096;">Akkauntingiz bormi? <a href="#" id="show-login" style="color: var(--accent-color); font-weight: 600;">Tizimga kirish</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile & Orders Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal-card" style="max-width: 750px; padding: 40px; width: 95%; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close" id="profile-close-btn" aria-label="Yopish">&times;</button>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #e2e8f0; padding-bottom: 24px;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; background: var(--grad-water); color: white; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 2rem; font-weight: 800; box-shadow: 0 10px 20px rgba(0,180,219,0.2);" id="profile-initial">
+                        S
+                    </div>
+                    <div style="text-align: left;">
+                        <h2 style="font-size: 1.6rem; margin-bottom: 4px; color: var(--primary-color);" id="profile-name">Foydalanuvchi</h2>
+                        <p style="color: #718096; font-size: 1rem; font-weight: 500;" id="profile-phone">+998 99 999 99 99</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn btn-outline btn-sm" style="border-color: #fc8181; color: #e53e3e;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px; vertical-align: text-bottom;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Tizimdan chiqish
+                </button>
+            </div>
+            
+            <h3 style="text-align: left; margin-bottom: 24px; color: var(--primary-color); font-size: 1.4rem;">Mening buyurtmalarim</h3>
+            
+            <div id="user-orders-list" style="text-align: left; padding-right: 10px; display: flex; flex-direction: column; gap: 16px;">
+                <!-- Orders injected here via JS -->
+                <div style="text-align: center; padding: 40px; color: #718096; font-size: 1.1rem;">Yuklanmoqda...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="translations.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
